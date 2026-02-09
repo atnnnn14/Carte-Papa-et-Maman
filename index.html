@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour mes parents ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb, #ebedee);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #b85c38;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #7a3e2d;
+        }
+
+        .photo {
+            margin: 25px auto;
+        }
+
+        .photo img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .buttons button {
+            background: #b85c38;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 22px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .buttons button:hover {
+            background: #8f4025;
+            transform: scale(1.08);
+        }
+
+        .message {
+            display: none;
+            margin: 25px auto;
+            font-size: 18px;
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            animation: fade 0.6s;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* décorations */
+        .floating {
+            position: fixed;
+            font-size: 24px;
+            animation: float 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Pour mes parents ❤️</h1>
+    <h2>Merci pour tout</h2>
+
+    <div class="photo">
+        <!-- Change juste le nom du fichier si besoin -->
+        <img src="famille.jpg" alt="Photo de famille">
+    </div>
+
+    <p>Cliquez sur les boutons ci-dessous 👇</p>
+
+    <div class="buttons">
+        <button onclick="showMessage('m1')">💬 Un message</button>
+        <button onclick="showMessage('m2')">🌟 Ce que vous m’avez appris</button>
+        <button onclick="showMessage('m3')">🏡 Notre famille</button>
+        <button onclick="showMessage('m4')">❤️ Merci</button>
+    </div>
+
+    <div id="m1" class="message">
+        Vous êtes ma plus grande chance dans la vie.  
+        Merci pour votre amour, votre patience et votre soutien.
+    </div>
+
+    <div id="m2" class="message">
+        Vous m’avez appris le respect, le courage,  
+        l’importance de la famille et de l’amour.
+    </div>
+
+    <div id="m3" class="message">
+        Peu importe le temps qui passe,  
+        notre famille restera toujours mon refuge.
+    </div>
+
+    <div id="m4" class="message">
+        Merci pour tout ce que vous avez fait  
+        et tout ce que vous faites encore ❤️
+    </div>
+
+    <div class="footer">
+        Fait avec amour 💖
+    </div>
+</div>
+
+<script>
+    function showMessage(id) {
+        const messages = document.querySelectorAll('.message');
+        messages.forEach(m => m.style.display = "none");
+        document.getElementById(id).style.display = "block";
+    }
+
+    // décorations interactives
+    const emojis = ["❤️", "🌟", "🏡", "💖", "✨", "🌸"];
+
+    setInterval(() => {
+        const e = document.createElement("div");
+        e.className = "floating";
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.animationDuration = (4 + Math.random() * 4) + "s";
+        e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        document.body.appendChild(e);
+
+        setTimeout(() => {
+            e.remove();
+        }, 8000);
+    }, 600);
+</script>
+
+</body>
+</html>
